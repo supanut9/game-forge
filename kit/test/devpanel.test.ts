@@ -2,8 +2,8 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildFeedback, collectLeaves, deepMerge, replaceInPlace, sliderRange } from "./index.ts";
-import { ForgeHttpError, handleFeedback, handleSave, nextFeedbackNumber, resolveDataPath } from "./vite-plugin.ts";
+import { buildFeedback, collectLeaves, deepMerge, replaceInPlace, sliderRange } from "../src/devpanel/index.ts";
+import { ForgeHttpError, handleFeedback, handleSave, nextFeedbackNumber, resolveDataPath } from "../src/devpanel/vite-plugin.ts";
 
 const roots: string[] = [];
 function gameRoot() {
