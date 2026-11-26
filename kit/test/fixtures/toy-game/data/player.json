@@ -1,0 +1,1 @@
+{ "startX": 16, "speed": 2, "jump": 6, "gravity": 0.4, "ground": 100, "pickupRadius": 8 }

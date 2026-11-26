@@ -1,0 +1,8 @@
+format: scenario/v1
+name: intentionally failing (kit test fixture)
+seed: 7
+steps:
+  - input: { right: true }
+  - step: 32
+  - assert: { "player.x": { gte: 96 } }
+  - step: 10

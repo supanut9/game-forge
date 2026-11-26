@@ -1,0 +1,24 @@
+format: scenario/v1
+name: holding right moves the player and spawned coins get collected
+seed: 7
+level: flat
+needs: [step, query]
+steps:
+  - input: { right: true }
+  - step: 30
+  - assert: { "player.x": { gte: 70 }, "player.onGround": true }
+  - assert: { "player.x": { approx: { value: 76, tol: 0.001 } } }
+  - input: {}
+  - call: { spawn: { type: coin, x: 78 } }
+  - assert_query: { selector: { type: coin, within: { x: 76, y: 100, r: 5 } }, count: 1 }
+  - expect_event: { type: spawned, count: 1 }
+  - snapshot: before-jump
+  - input: { jump: true }
+  - step: 1
+  - expect_event: { type: jump, count: 1 }
+  - assert: { "player.y": { lt: 100 }, "count(coins)": { gte: 1 } }
+  - restore: before-jump
+  - assert: { "player.y": 100, "jumps": 0 }
+  - input: { right: true }
+  - step: 1
+  - expect_event: { type: coin, count: 1, where: { id: coin2 } }

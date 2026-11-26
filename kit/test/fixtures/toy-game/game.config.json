@@ -1,0 +1,11 @@
+{
+  "format": "game-config/v1",
+  "name": "toy-game",
+  "engine": "phaser",
+  "adapter": "ts-core",
+  "entry": "src/core/index.ts",
+  "data": "data",
+  "kit": "^1.0.0",
+  "build": "",
+  "sweep": { "seeds": 20, "maxFrames": 900 }
+}
