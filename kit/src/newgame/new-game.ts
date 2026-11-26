@@ -127,6 +127,8 @@ export async function newGame(o: NewGameOptions): Promise<{ dir: string; notes: 
   if (o.connect) {
     if (!has("awo")) notes.push(`awo not found: link it yourself with "awo connect games/${o.slug}".`);
     else {
+      // repos/ is gitignored, so a fresh clone of the template does not have it yet.
+      mkdirSync(join(o.hub, "repos"), { recursive: true });
       const c = run("awo", ["connect", join("games", o.slug)], o.hub);
       if (!c.ok) notes.push(`awo connect failed: ${c.out}`);
       else {
