@@ -1,0 +1,17 @@
+format: scenario/v1
+name: jump reaches the feel height at the feel time
+# Numbers come from data/feel.json (design/02-feel.yaml): jump.height_tiles 3.5, jump.time_to_apex_s 0.34.
+# If you change the feel numbers, change them here too — this test is the contract.
+seed: 1
+level: test_flat
+needs: [step, query]
+steps:
+  - input: { jump: true }          # held: one press, no auto re-jump
+  - step: 30
+  - assert: { "player.jumpPeakTiles": { approx: { value: 3.5, tol: 0.05 } } }
+  - assert: { "player.jumpApexS": { approx: { value: 0.34, tol: 0.02 } } }
+  - assert: { "player.onGround": false }
+  - step: 60
+  - assert: { "player.onGround": true }
+  - expect_event: { type: jump, count: 1 }
+  - expect_event: { type: land, count: 1 }

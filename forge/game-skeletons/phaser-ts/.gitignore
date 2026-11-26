@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/
+.forge-cache/
+.env*
+.DS_Store
+*.log

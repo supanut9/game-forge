@@ -1,0 +1,16 @@
+{
+  "format": "game-config/v1",
+  "name": "__GAME_SLUG__",
+  "engine": "phaser",
+  "adapter": "ts-core",
+  "entry": "src/core/index.ts",
+  "data": "data",
+  "kit": "^1.0.0",
+  "modules": { "story": false, "voice": false },
+  "reviewDesk": "",
+  "capabilities": ["step", "query", "snapshot", "replay", "ui", "screenshot"],
+  "dev": "bun run dev",
+  "build": "bun run build",
+  "web": { "port": 5173 },
+  "sweep": { "seeds": 200, "maxFrames": 3600 }
+}

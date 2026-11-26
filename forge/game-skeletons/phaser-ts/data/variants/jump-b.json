@@ -1,0 +1,9 @@
+{
+  "label": "B · balanced",
+  "note": "The starting numbers: 3.5 tiles high, 0.34 s to the top, falls 1.6x faster than it rises.",
+  "patch": {
+    "feel": {
+      "jump": { "height_tiles": 3.5, "time_to_apex_s": 0.34, "fall_gravity_mult": 1.6 }
+    }
+  }
+}

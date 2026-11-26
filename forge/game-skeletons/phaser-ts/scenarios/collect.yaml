@@ -1,0 +1,17 @@
+format: scenario/v1
+name: running into an ember collects it
+seed: 3
+level: test_flat
+needs: [step, query, snapshot]
+steps:
+  - call: { spawn: { type: ember, x: 80, y: 310 } }
+  - assert_query: { selector: { type: ember }, count: 1 }
+  - snapshot: before
+  - input: { right: true }
+  - step: 40
+  - assert: { "player.embers": 1 }
+  - assert_query: { selector: { type: ember }, count: 0 }
+  - expect_event: { type: collect, count: 1 }
+  - restore: before
+  - assert: { "player.embers": 0 }
+  - assert_query: { selector: { type: ember }, count: 1 }

@@ -1,0 +1,25 @@
+{
+  "name": "__GAME_SLUG__",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "verify": "game verify",
+    "game": "game"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@supanut9/game-forge-kit": "^1.0.0",
+    "@types/bun": "1.4.5",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

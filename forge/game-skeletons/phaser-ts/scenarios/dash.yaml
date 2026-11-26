@@ -1,0 +1,31 @@
+format: scenario/v1
+name: dash moves player and respects cooldown
+# data/feel.json: dash.distance_tiles 6 (96 px at 16 px/tile), dash.cooldown_frames 60, dash.air false.
+# test_flat spawns the player at x = 16, so a full dash ends at x >= 112.
+seed: 7
+level: test_flat
+needs: [step, query]
+steps:
+  - input: { dash: true }
+  - step: 10
+  - assert: { "player.x": { gte: 112 } }
+  - assert: { "player.dashCooldown": { gt: 0 } }
+  - input: { dash: false }
+  - step: 1
+  - input: { dash: true }          # pressed again during the cooldown: ignored
+  - step: 1
+  - expect_event: { type: dash, count: 1 }
+  - input: {}
+  - step: 60
+  - input: { dash: true }          # cooldown over: second dash
+  - step: 1
+  - expect_event: { type: dash, count: 2 }
+  - input: {}
+  - step: 60                       # wait out the cooldown again
+  - assert: { "player.dashCooldown": 0 }
+  - input: { jump: true }
+  - step: 10                       # rising, off the ground
+  - assert: { "player.onGround": false }
+  - input: { jump: true, dash: true }   # no dash in the air (dash.air false)
+  - step: 1
+  - expect_event: { type: dash, count: 2 }

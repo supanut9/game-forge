@@ -1,0 +1,9 @@
+{
+  "label": "A · snappy",
+  "note": "Low, fast jump that drops hard. Tight like a precision platformer.",
+  "patch": {
+    "feel": {
+      "jump": { "height_tiles": 3, "time_to_apex_s": 0.28, "fall_gravity_mult": 2 }
+    }
+  }
+}

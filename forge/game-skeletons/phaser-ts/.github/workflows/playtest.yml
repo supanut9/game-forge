@@ -1,0 +1,72 @@
+# Builds the game and uploads it to itch.io with butler.
+# Setup (once, in the GitHub repo settings):
+#   secret   BUTLER_API_KEY  — from https://itch.io/user/settings/api-keys (never commit it)
+#   variable ITCH_USER       — your itch.io user name
+#   variable ITCH_GAME       — the game's itch.io slug (make the page restricted for playtests)
+# Runs on tags like v0.3.0 or playtest-7, or by hand from the Actions tab.
+name: playtest
+
+on:
+  push:
+    tags: ["v*", "playtest-*"]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: itch.io channel
+        default: html5
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playtest
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHANNEL: ${{ inputs.channel || 'html5' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/setup-node@v7 # vite runs on Node (>= 22.12)
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
+
+      - name: game verify --quick
+        run: bun run game verify --quick
+
+      - name: Build
+        run: bun run build
+
+      - name: Install butler
+        run: |
+          mkdir -p "$RUNNER_TEMP/butler"
+          curl -fsSL -o "$RUNNER_TEMP/butler.zip" https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          echo "$RUNNER_TEMP/butler" >> "$GITHUB_PATH"
+
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_USER: ${{ vars.ITCH_USER }}
+          ITCH_GAME: ${{ vars.ITCH_GAME }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then echo "::error::Add the BUTLER_API_KEY repository secret."; exit 1; fi
+          if [ -z "$ITCH_USER" ] || [ -z "$ITCH_GAME" ]; then echo "::error::Set the ITCH_USER and ITCH_GAME repository variables."; exit 1; fi
+          butler -V
+          butler push dist "$ITCH_USER/$ITCH_GAME:$CHANNEL" --userversion "${GITHUB_REF_NAME}-${GITHUB_SHA::7}"

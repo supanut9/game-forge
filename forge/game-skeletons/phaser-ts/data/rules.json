@@ -1,0 +1,11 @@
+{
+  "spec": "design/01-loop.md",
+  "player": {
+    "w_px": 12,
+    "h_px": 22,
+    "hp": 3
+  },
+  "ember": {
+    "radius_px": 6
+  }
+}

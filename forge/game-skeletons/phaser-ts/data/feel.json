@@ -1,0 +1,21 @@
+{
+  "spec": "design/02-feel.yaml",
+  "tile_px": 16,
+  "jump": {
+    "height_tiles": 3.5,
+    "time_to_apex_s": 0.34,
+    "fall_gravity_mult": 1.6,
+    "coyote_ms": 90,
+    "input_buffer_ms": 120
+  },
+  "run": {
+    "top_speed_tiles_s": 9,
+    "accel_frames": 4
+  },
+  "dash": {
+    "distance_tiles": 6,
+    "duration_frames": 8,
+    "cooldown_frames": 60,
+    "air": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "C · floaty",
+  "note": "High, slow jump with lots of hang time at the top.",
+  "patch": {
+    "feel": {
+      "jump": { "height_tiles": 4, "time_to_apex_s": 0.42, "fall_gravity_mult": 1.3 }
+    }
+  }
+}
