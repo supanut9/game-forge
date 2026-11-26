@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/anim-v1.json",
+  "x-format": "anim/v1",
+  "title": "<asset>/anim.yaml",
+  "description": "Every animation of one asset: frames, timing, key poses, hit frame and what it must not look like. spec-check also checks that frame numbers fit inside the animation.",
+  "type": "object",
+  "required": ["format", "status", "asset", "animations"],
+  "properties": {
+    "format": { "const": "anim/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "asset": { "$ref": "common-v1.json#/$defs/id" },
+    "source": { "type": "string", "description": "Tool or rig the frames come from (Aseprite, PixelLab skeleton, Blender ...)." },
+    "animations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "frames", "fps", "loop", "key_poses", "is_not"],
+        "properties": {
+          "name": { "$ref": "common-v1.json#/$defs/id" },
+          "frames": { "type": "integer", "minimum": 1 },
+          "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 },
+          "loop": { "type": "boolean" },
+          "key_poses": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["frame", "pose"],
+              "properties": {
+                "frame": { "type": "integer", "minimum": 0 },
+                "pose": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "hit_frame": { "type": ["integer", "null"], "minimum": 0, "description": "Frame where the gameplay event (hit, footstep, release) happens." },
+          "sound_cue": { "type": ["string", "null"], "description": "sfx card id played on hit_frame or start." },
+          "event": { "type": ["string", "null"], "description": "Gameplay event name the hit frame must line up with." },
+          "is_not": { "type": "string", "description": "e.g. 'no floaty landing'." }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

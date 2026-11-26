@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/trace-v1.json",
+  "x-format": "trace/v1",
+  "x-decisions-rule": false,
+  "title": "traces/<name>.json",
+  "description": "A recorded run: seed, level and the frames where input changed. Replaying it reproduces the run exactly.",
+  "type": "object",
+  "required": ["format", "game", "seed", "frames"],
+  "properties": {
+    "format": { "const": "trace/v1" },
+    "game": { "type": "string" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "level": { "type": ["string", "null"] },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["f", "input"],
+        "properties": {
+          "f": { "type": "integer", "minimum": 0 },
+          "input": { "type": "object", "additionalProperties": { "type": ["boolean", "number"] } }
+        }
+      }
+    },
+    "expect": { "type": "object" }
+  }
+}

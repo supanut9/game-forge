@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/readback-v1.json",
+  "x-format": "readback/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## What I see", "## Not sure", "## Your corrections"],
+  "x-heading-min-items": { "## What I see": 3 },
+  "title": "<asset>/readback.md front matter",
+  "description": "The agent's description of the approved reference image, with the human's corrections kept. A model can't be posted for review without one.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "required": ["asset", "ref"],
+  "properties": {
+    "format": { "const": "readback/v1" },
+    "asset": { "$ref": "common-v1.json#/$defs/id" },
+    "ref": { "$ref": "common-v1.json#/$defs/path" },
+    "ref_sha256": { "$ref": "common-v1.json#/$defs/sha256" }
+  }
+}

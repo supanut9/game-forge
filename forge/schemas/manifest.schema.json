@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/manifest-v1.json",
+  "x-format": "manifest/v1",
+  "x-decisions-rule": false,
+  "title": "assets/manifest.json",
+  "description": "One entry per shipped asset file: where it came from, under which licence, and who approved it. Feeds the licence check and the store AI disclosure.",
+  "type": "object",
+  "required": ["format", "entries"],
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["file", "source", "licence"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "spec": { "type": "string" },
+        "source": { "enum": ["ai", "hand", "library"] },
+        "tool": { "type": "string" },
+        "model": { "type": "string" },
+        "plan": { "type": "string" },
+        "prompt": { "type": "string" },
+        "seed": { "type": ["integer", "null"] },
+        "refs": { "$ref": "common-v1.json#/$defs/strings" },
+        "licence": { "type": "string", "minLength": 1 },
+        "author": { "type": "string" },
+        "url": { "type": "string" },
+        "approved": { "type": ["string", "null"], "description": "desk:<review id> once the human approved it." },
+        "disclosure": { "enum": ["pre-generated", "live-generated", "none"] },
+        "sha256": { "$ref": "common-v1.json#/$defs/sha256" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "ai" } } },
+          "then": { "required": ["tool", "model", "disclosure"] }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "$comment": { "$ref": "common-v1.json#/$defs/comment" },
+    "format": { "const": "manifest/v1" },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  }
+}

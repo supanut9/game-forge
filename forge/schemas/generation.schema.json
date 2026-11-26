@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/generation-v1.json",
+  "x-format": "generation/v1",
+  "title": "design/style/generation.yaml",
+  "description": "Locked image-generation settings, so the 50th asset matches the first.",
+  "type": "object",
+  "required": ["format", "status", "tool", "style_refs", "palette", "prompt_template", "negative", "candidates_per_ask", "show_human"],
+  "properties": {
+    "format": { "const": "generation/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "tool": { "type": "string" },
+    "model": { "type": "string" },
+    "plan": { "type": "string", "description": "Paid plan name; feeds the licence check in assets/manifest.json." },
+    "licence": { "type": "string" },
+    "style_refs": { "$ref": "common-v1.json#/$defs/strings" },
+    "style_model": { "type": ["string", "null"] },
+    "palette": { "$ref": "common-v1.json#/$defs/path" },
+    "prompt_template": { "type": "string", "pattern": "\\{subject\\}" },
+    "negative": { "type": "string" },
+    "size": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" },
+    "seed_policy": { "enum": ["fixed", "random-recorded"] },
+    "candidates_per_ask": { "type": "integer", "minimum": 1 },
+    "show_human": { "type": "integer", "minimum": 1 },
+    "min_style_score": { "type": "number", "minimum": 1, "maximum": 5 }
+  },
+  "additionalProperties": false
+}

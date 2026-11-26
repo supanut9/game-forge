@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/story-bible-v1.json",
+  "x-format": "story-bible/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Premise", "## Characters and voice", "## Words they never say", "## Tone"],
+  "title": "design/story/story-bible.md front matter (modules.story only)",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": {
+    "format": { "const": "story-bible/v1" },
+    "speakers": { "$ref": "common-v1.json#/$defs/ids", "description": "Speaker ids dialogue files may use." }
+  }
+}

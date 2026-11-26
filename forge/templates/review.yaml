@@ -1,0 +1,11 @@
+format: review/v1        # <asset>/review/review.yaml — `forge review prepare` turns it into post.json
+status: draft            # draft | waiting | approved | changes (the desk sets the last three)
+asset: new_thing         # card id
+title: "TODO"
+kind: character          # character | enemy | item | anim | audio | ui | map
+version: 1               # bump on every re-post
+agentNote: "TODO: what changed since the last version and what to look at"
+images:                  # key, label, file (relative), kind: image | strip | audio (+ frames, fps for strips)
+  - { key: compare, label: "Ref vs build", file: compare.png, kind: image }
+checks: []               # copied from review/checks.json by the kit — never written by hand
+readback: ../readback.md

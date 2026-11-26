@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/ui-rules-v1.json",
+  "x-format": "ui-rules/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Text size", "## Contrast", "## Safe areas", "## Font", "## Localization"],
+  "title": "design/style/ui-rules.md front matter",
+  "description": "Readability rules ui-check enforces on every screen.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "required": ["min_text_px", "min_contrast", "safe_area_pct", "font"],
+  "properties": {
+    "format": { "const": "ui-rules/v1" },
+    "min_text_px": { "type": "integer", "minimum": 1, "description": "At 1x zoom." },
+    "min_contrast": { "type": "number", "minimum": 1, "maximum": 21, "description": "WCAG contrast ratio, e.g. 4.5." },
+    "min_touch_px": { "type": "integer", "minimum": 1 },
+    "safe_area_pct": { "type": "number", "minimum": 0, "maximum": 25 },
+    "font": { "type": "string" },
+    "pseudo_loc_expand": { "type": "number", "minimum": 0, "maximum": 2, "description": "0.3 = text 30% longer in the pseudo-localization check." },
+    "locales": { "$ref": "common-v1.json#/$defs/strings" }
+  }
+}

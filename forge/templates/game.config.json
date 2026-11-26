@@ -1,0 +1,25 @@
+{
+  "format": "game-config/v1",
+  "$comment": [
+    "Tells the game CLI, hooks and skills how to run this game. forge new-game fills name, kit and modules.",
+    "engine: phaser | godot. adapter: ts-core (Bun headless + window.__GAME__) | godot.",
+    "entry: module that default-exports the GameDefinition. data: folder with tunable numbers (data/*.json|yaml).",
+    "kit: semver range of @supanut9/game-forge-kit. modules: optional design areas (story, voice).",
+    "reviewDesk: URL of this game's review desk artifact ('' until created). capabilities: what the adapter's hello() reports.",
+    "dev/build: shell commands. web.port: dev server port. sweep: defaults for game sweep."
+  ],
+  "status": "draft",
+  "name": "__GAME_NAME__",
+  "engine": "phaser",
+  "adapter": "ts-core",
+  "entry": "src/core/index.ts",
+  "data": "data",
+  "kit": "^1.0.0",
+  "modules": { "story": false, "voice": false },
+  "reviewDesk": "",
+  "capabilities": ["step", "query", "snapshot", "replay", "ui"],
+  "dev": "bun run dev",
+  "build": "bun run build",
+  "web": { "port": 5173 },
+  "sweep": { "seeds": 200, "maxFrames": 3600 }
+}

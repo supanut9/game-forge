@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/common-v1.json",
+  "title": "Shared definitions for Game Forge formats",
+  "description": "Not a format. Other schemas $ref these definitions.",
+  "$defs": {
+    "format": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/v[0-9]+$",
+      "description": "<name>/v<version>, e.g. card/v1. spec-check uses it to pick the schema."
+    },
+    "status": {
+      "enum": ["draft", "proposed", "approved"],
+      "description": "draft (agent working) -> proposed (waiting for you) -> approved (may be built). Changing an approved file needs a decisions.md entry."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "description": "Lowercase slug: letters, digits, _ and -."
+    },
+    "path": {
+      "type": "string",
+      "description": "Path relative to the file that holds it, unless the field says otherwise. An optional #fragment picks a part (palette.json#hero)."
+    },
+    "strings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "comment": {
+      "description": "Free-form explanation; JSON files use it where YAML would use # comments.",
+      "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }]
+    },
+    "markdownFrontMatter": {
+      "type": "object",
+      "required": ["format", "status"],
+      "properties": {
+        "format": { "$ref": "#/$defs/format" },
+        "status": { "$ref": "#/$defs/status" },
+        "updated": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

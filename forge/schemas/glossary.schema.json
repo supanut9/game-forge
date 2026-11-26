@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/glossary-v1.json",
+  "x-format": "glossary/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Terms"],
+  "x-decisions-rule": false,
+  "title": "design/glossary.md front matter",
+  "description": "Shared words: each term means one thing. Entries are '- **term**: meaning'.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": { "format": { "const": "glossary/v1" } }
+}

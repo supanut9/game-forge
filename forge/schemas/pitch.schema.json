@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/pitch-v1.json",
+  "x-format": "pitch/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Fantasy", "## References", "## Platform and session", "## Playback", "## Still unknown"],
+  "x-heading-min-items": { "## References": 2 },
+  "title": "design/00-pitch.md front matter (D1)",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": {
+    "format": { "const": "pitch/v1" },
+    "platforms": { "$ref": "common-v1.json#/$defs/strings" },
+    "session_minutes": { "type": "number", "minimum": 0 }
+  }
+}

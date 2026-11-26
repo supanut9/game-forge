@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/game-config-v1.json",
+  "x-format": "game-config/v1",
+  "x-filenames": ["game.config.json"],
+  "x-decisions-rule": false,
+  "title": "game.config.json",
+  "description": "Tells the game CLI, hooks and skills how to run this game.",
+  "type": "object",
+  "required": ["format", "name", "engine", "adapter", "entry", "data", "kit"],
+  "properties": {
+    "$comment": { "$ref": "common-v1.json#/$defs/comment" },
+    "format": { "const": "game-config/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "name": { "type": "string", "minLength": 1 },
+    "engine": { "enum": ["phaser", "godot"] },
+    "adapter": { "enum": ["ts-core", "godot"] },
+    "entry": { "type": "string", "minLength": 1, "description": "Module that default-exports the GameDefinition." },
+    "data": { "type": "string", "minLength": 1, "description": "Folder with data/*.json|yaml." },
+    "kit": { "type": "string", "minLength": 1, "description": "semver range of @supanut9/game-forge-kit." },
+    "modules": {
+      "type": "object",
+      "properties": { "story": { "type": "boolean" }, "voice": { "type": "boolean" } },
+      "additionalProperties": { "type": "boolean" }
+    },
+    "reviewDesk": { "type": "string", "description": "Review desk URL, or empty until forge new-game makes one." },
+    "capabilities": { "$ref": "common-v1.json#/$defs/strings" },
+    "dev": { "type": "string" },
+    "build": { "type": "string" },
+    "web": {
+      "type": "object",
+      "properties": { "port": { "type": "integer", "minimum": 1, "maximum": 65535 } }
+    },
+    "sweep": {
+      "type": "object",
+      "properties": {
+        "seeds": { "type": "integer", "minimum": 1 },
+        "maxFrames": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

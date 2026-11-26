@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/review-v1.json",
+  "x-format": "review/v1",
+  "x-decisions-rule": false,
+  "title": "Review post (<asset>/review/review.yaml -> post.json, or the desk document)",
+  "description": "What the agent posts to the review desk. In review.yaml and post.json images point at local `file`s; the desk document replaces them with asset `id`s and adds status, postedAt and feedback.",
+  "type": "object",
+  "required": ["format", "asset", "title", "kind", "version", "agentNote", "images", "checks"],
+  "properties": {
+    "format": { "const": "review/v1" },
+    "status": { "enum": ["draft", "waiting", "approved", "changes"] },
+    "asset": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["character", "enemy", "item", "anim", "audio", "ui", "map"] },
+    "version": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "string", "minLength": 1 }] },
+    "agentNote": { "type": "string" },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "kind"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "file": { "type": "string", "minLength": 1 },
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["image", "strip", "audio"] },
+          "frames": { "type": "integer", "minimum": 1 },
+          "fps": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "oneOf": [{ "required": ["file"] }, { "required": ["id"] }]
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string" },
+          "status": { "enum": ["pass", "fail", "needs_you"] }
+        }
+      }
+    },
+    "readback": { "type": "string" },
+    "choices": { "type": "array", "items": { "type": "object" } },
+    "postedAt": { "type": "string", "format": "date-time" },
+    "feedback": { "anyOf": [{ "type": "null" }, { "$ref": "markup-v1.json" }] }
+  }
+}

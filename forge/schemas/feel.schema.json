@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/feel-v1.json",
+  "x-format": "feel/v1",
+  "title": "design/02-feel.yaml (D3)",
+  "description": "Adjectives turned into numbers. Every other top-level key is a section (jump, run, dash ...) of named numbers; scenario tests read them directly.",
+  "type": "object",
+  "required": ["format", "status", "reference"],
+  "properties": {
+    "format": { "const": "feel/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "reference": { "type": "string", "description": "The feel in words, e.g. 'tight like Celeste, a bit floatier at the top'." },
+    "variant": { "type": "string", "description": "Which dev-panel variant was picked (A, B, C ...)." },
+    "tile_px": { "type": "number", "exclusiveMinimum": 0 },
+    "fps": { "type": "number", "exclusiveMinimum": 0 }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "minProperties": 1,
+    "additionalProperties": { "type": ["number", "boolean", "string"] }
+  }
+}

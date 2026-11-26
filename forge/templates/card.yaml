@@ -1,0 +1,32 @@
+format: card/v1          # spec card · design/<characters|enemies|items>/<id>/card.yaml
+id: new_thing            # lowercase slug, same as the folder name
+kind: character          # character | enemy | item
+status: draft            # draft | proposed | approved — only approved cards get built
+name: "TODO"
+role: "TODO"             # what it is for: player, chaser, ranged threat, healing pickup …
+fantasy: "TODO"          # one line, from the player's point of view
+pillars: [pillar-one]    # pillar ids from 01-loop.md this serves (at least one)
+verbs: []                # what it can do: [run, jump, dash, slash]
+references: []           # "Game: what we take"
+silhouette: "TODO"       # shape that reads at a glance: "round helmet, oversized sword"
+stats: {}                # numbers, or a pointer: { hp: 3, feel: ../../02-feel.yaml }
+animations: []           # names; details in anim.yaml
+counterplay: ""          # enemies: how the player beats it
+is_not:                  # at least one thing it must NOT be
+  - "TODO"
+# visible: false         # only for things the player never sees (then visual can go)
+readback: readback.md    # the agent's read-back of the approved ref
+anim: anim.yaml
+visual:                  # numbers the render-back checks measure
+  ref: ""                # ref/turnaround.png once you pick one (required when approved)
+  # ref_sha256: <64 hex> # lock: spec-check fails if the ref file changes (shasum -a 256)
+  height_px: 24          # at game zoom 1x
+  head_body_ratio: "1:1.6"
+  scale_vs_player: 1.0   # 1.0 = same height as the player
+  palette: ../../style/palette.json#hero
+  silhouette_min_match: 0.85   # 0..1, render-back vs ref
+  budget: { tris: 3000, texture: 512, frames: 64 }   # any of tris / texture / frames
+  pivot: feet_center     # feet_center | center | top_left | bottom_left | custom
+  facing: +X             # +X | -X | +Y | -Y | +Z | -Z
+  views: [front, three_quarter, side, back]
+  must_read_as: "TODO: what a stranger should see in one second"

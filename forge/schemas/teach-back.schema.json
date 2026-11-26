@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/teach-back-v1.json",
+  "x-format": "teach-back/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## What I will build", "## Examples", "## Not", "## Assumptions", "## Plan"],
+  "x-heading-min-items": { "## Examples": 2, "## Not": 1 },
+  "x-decisions-rule": false,
+  "title": "Teach-back (appended to an awo requirement)",
+  "description": "The agent's playback before it codes: two examples, one non-example, assumptions, plan. Approval of the awo requirement is the go signal.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "required": ["requirement", "design_refs", "touches_feel_or_look"],
+  "properties": {
+    "format": { "const": "teach-back/v1" },
+    "requirement": { "type": "string", "pattern": "^([A-Z][A-Z0-9]*-R[0-9]+|TBD)$" },
+    "design_refs": { "$ref": "common-v1.json#/$defs/strings" },
+    "touches_feel_or_look": { "type": "boolean", "description": "true: wait for the human's OK even when the plan looks safe." }
+  }
+}

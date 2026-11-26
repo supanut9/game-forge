@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/open-questions-v1.json",
+  "x-format": "open-questions/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Open", "## Answered"],
+  "x-decisions-rule": false,
+  "title": "design/open-questions.md front matter",
+  "description": "Every unknown and [ASSUMPTION] until the human clears it. A design gate can't pass while items are open; `open` is the count of '- [ ]' items under ## Open and spec-check keeps it honest.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": {
+    "format": { "const": "open-questions/v1" },
+    "open": { "type": "integer", "minimum": 0 }
+  }
+}

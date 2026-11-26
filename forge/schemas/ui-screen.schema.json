@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/ui-screen-v1.json",
+  "x-format": "ui-screen/v1",
+  "title": "design/ui/<screen>.yaml",
+  "description": "One spec per screen: a text wireframe, its states, its elements and where each element leads. ui-check reads the element ids from the game's UI nodes.",
+  "type": "object",
+  "required": ["format", "status", "id", "purpose", "wireframe", "states", "elements", "links"],
+  "properties": {
+    "format": { "const": "ui-screen/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "id": { "$ref": "common-v1.json#/$defs/id" },
+    "purpose": { "type": "string" },
+    "wireframe": { "type": "string", "minLength": 1, "description": "Text sketch of the layout (a YAML block scalar)." },
+    "resolutions": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" } },
+    "states": {
+      "type": "object",
+      "required": ["normal"],
+      "properties": {
+        "empty": { "type": "string" },
+        "normal": { "type": "string" },
+        "error": { "type": "string" },
+        "loading": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "$ref": "common-v1.json#/$defs/id" },
+          "kind": { "enum": ["text", "button", "image", "icon", "bar", "list", "panel", "input", "toggle", "slider"] },
+          "text": { "type": "string", "description": "Text or string key." },
+          "min_font_px": { "type": "integer", "minimum": 1 },
+          "max_chars": { "type": "integer", "minimum": 1 },
+          "states": { "$ref": "common-v1.json#/$defs/strings", "description": "Screen states where it shows (default: all)." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "common-v1.json#/$defs/id", "description": "Element id on this screen." },
+          "to": { "type": "string", "description": "Target screen id, or 'back' / 'close' / 'game'." },
+          "on": { "type": "string", "description": "Input that follows the link (click, confirm, esc ...)." }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

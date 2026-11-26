@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/sfx-v1.json",
+  "x-format": "sfx/v1",
+  "title": "design/audio/sfx/<family>.yaml",
+  "description": "One card per sound-effect family: which event plays it, how long, how many variations, how it ranks against other sounds.",
+  "type": "object",
+  "required": ["format", "status", "id", "event", "description", "length_ms", "variations", "priority", "is_not"],
+  "properties": {
+    "format": { "const": "sfx/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "id": { "$ref": "common-v1.json#/$defs/id" },
+    "event": { "type": "string", "description": "Gameplay event that triggers it (matches GameEvent.type)." },
+    "description": { "type": "string" },
+    "length_ms": {
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "number", "minimum": 0 }, "max": { "type": "number", "exclusiveMinimum": 0 } },
+      "additionalProperties": false
+    },
+    "variations": { "type": "integer", "minimum": 1, "description": "Enough that repeats don't sound robotic (3+ for frequent sounds)." },
+    "priority": { "enum": ["low", "normal", "high", "critical"] },
+    "max_instances": { "type": "integer", "minimum": 1 },
+    "pitch_variance": { "type": "number", "minimum": 0, "maximum": 1 },
+    "loudness_lufs": { "type": "number", "maximum": 0, "description": "Overrides the audio bible target." },
+    "loop": { "type": "boolean" },
+    "is_not": { "type": "string" },
+    "files": { "$ref": "common-v1.json#/$defs/strings" }
+  },
+  "additionalProperties": false
+}

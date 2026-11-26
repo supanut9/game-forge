@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/scenario-v1.json",
+  "x-format": "scenario/v1",
+  "x-decisions-rule": false,
+  "title": "scenarios/<name>.yaml",
+  "description": "A gameplay test that runs on any engine adapter through the Game Control Protocol. Each step has exactly one key.",
+  "type": "object",
+  "required": ["format", "name", "seed", "steps"],
+  "$defs": {
+    "ops": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "eq": true,
+        "ne": true,
+        "gt": { "type": "number" },
+        "gte": { "type": "number" },
+        "lt": { "type": "number" },
+        "lte": { "type": "number" },
+        "approx": {
+          "type": "object",
+          "required": ["value", "tol"],
+          "properties": { "value": { "type": "number" }, "tol": { "type": "number", "minimum": 0 } },
+          "additionalProperties": false
+        },
+        "exists": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "expected": {
+      "anyOf": [
+        { "type": ["number", "string", "boolean", "null"] },
+        { "$ref": "#/$defs/ops" }
+      ]
+    },
+    "count": {
+      "anyOf": [{ "type": "integer", "minimum": 0 }, { "$ref": "#/$defs/ops" }]
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string" },
+        "within": {
+          "type": "object",
+          "required": ["x", "y", "r"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "r": { "type": "number", "minimum": 0 } },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "format": { "const": "scenario/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "name": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "level": { "type": "string" },
+    "needs": { "$ref": "common-v1.json#/$defs/strings", "description": "Capabilities from hello(); the scenario is skipped with a reason when the adapter lacks one." },
+    "design": { "$ref": "common-v1.json#/$defs/strings", "description": "Design files whose numbers this scenario enforces." },
+    "tags": { "$ref": "common-v1.json#/$defs/strings" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1,
+        "properties": {
+          "input": { "type": "object", "additionalProperties": { "type": ["boolean", "number"] }, "description": "Held until changed." },
+          "step": { "type": "integer", "minimum": 1 },
+          "assert": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/$defs/expected" } },
+          "expect_event": {
+            "type": "object",
+            "required": ["type"],
+            "properties": { "type": { "type": "string" }, "count": { "$ref": "#/$defs/count" }, "where": { "type": "object" } },
+            "additionalProperties": false
+          },
+          "call": { "type": "object", "minProperties": 1, "maxProperties": 1 },
+          "assert_query": {
+            "type": "object",
+            "required": ["selector"],
+            "properties": { "selector": { "$ref": "#/$defs/selector" }, "count": { "$ref": "#/$defs/count" } },
+            "additionalProperties": false
+          },
+          "snapshot": { "type": "string", "minLength": 1 },
+          "restore": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

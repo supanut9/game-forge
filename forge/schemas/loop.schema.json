@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/loop-v1.json",
+  "x-format": "loop/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Pillars", "## Verbs", "## 30-second loop", "## Toy", "## Is not"],
+  "title": "design/01-loop.md front matter (D2)",
+  "description": "Pillar ids declared here are what cards list in `pillars:`; spec-check flags a card that names an unknown pillar.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "required": ["pillars", "verbs"],
+  "properties": {
+    "format": { "const": "loop/v1" },
+    "pillars": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "means"],
+        "properties": {
+          "id": { "$ref": "common-v1.json#/$defs/id" },
+          "means": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verbs": { "$ref": "common-v1.json#/$defs/ids", "minItems": 1 }
+  }
+}

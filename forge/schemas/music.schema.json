@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/music-v1.json",
+  "x-format": "music/v1",
+  "title": "design/audio/music/<cue>.yaml",
+  "description": "One card per music cue: where it plays, mood, tempo, length and loop points.",
+  "type": "object",
+  "required": ["format", "status", "id", "plays_when", "mood", "bpm", "length_s", "loop", "is_not"],
+  "properties": {
+    "format": { "const": "music/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "id": { "$ref": "common-v1.json#/$defs/id" },
+    "plays_when": { "type": "string" },
+    "mood": { "$ref": "common-v1.json#/$defs/strings", "minItems": 1 },
+    "instruments": { "$ref": "common-v1.json#/$defs/strings" },
+    "bpm": { "type": "number", "exclusiveMinimum": 0, "maximum": 400 },
+    "key": { "type": "string" },
+    "length_s": { "type": "number", "exclusiveMinimum": 0 },
+    "loop": { "type": "boolean" },
+    "loop_points": {
+      "type": "object",
+      "required": ["start_s", "end_s"],
+      "properties": { "start_s": { "type": "number", "minimum": 0 }, "end_s": { "type": "number", "exclusiveMinimum": 0 } },
+      "additionalProperties": false
+    },
+    "layers": { "$ref": "common-v1.json#/$defs/strings", "description": "Stems that fade in with intensity." },
+    "loudness_lufs": { "type": "number", "maximum": 0 },
+    "is_not": { "type": "string" },
+    "files": { "$ref": "common-v1.json#/$defs/strings" }
+  },
+  "additionalProperties": false,
+  "if": { "required": ["loop"], "properties": { "loop": { "const": true } } },
+  "then": { "required": ["loop_points"] }
+}

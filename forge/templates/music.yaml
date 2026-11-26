@@ -1,0 +1,14 @@
+format: music/v1         # design/audio/music/<cue>.yaml — one card per music cue
+status: draft            # draft | proposed | approved
+id: new_cue              # lowercase slug
+plays_when: "TODO"       # e.g. title screen, first biome, boss phase 2
+mood: ["TODO"]
+instruments: []
+bpm: 120
+key: ""
+length_s: 90
+loop: true
+loop_points: { start_s: 0, end_s: 90 }   # required when loop is true
+layers: []               # stems that fade in with intensity
+is_not: "TODO"
+files: []

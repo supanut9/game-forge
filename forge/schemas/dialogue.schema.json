@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/dialogue-v1.json",
+  "x-format": "dialogue/v1",
+  "title": "design/story/dialogue/<id>.yaml (or data/)",
+  "description": "Structured dialogue. spec-check checks every line has a known speaker, every next/choice target exists and every node is reachable from start.",
+  "type": "object",
+  "required": ["format", "status", "id", "speakers", "start", "nodes"],
+  "properties": {
+    "format": { "const": "dialogue/v1" },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "id": { "$ref": "common-v1.json#/$defs/id" },
+    "speakers": { "$ref": "common-v1.json#/$defs/ids", "minItems": 1 },
+    "start": { "$ref": "common-v1.json#/$defs/id" },
+    "max_chars": { "type": "integer", "minimum": 1, "description": "Longest line that fits the dialogue box at real size." },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "speaker", "text"],
+        "properties": {
+          "id": { "$ref": "common-v1.json#/$defs/id" },
+          "speaker": { "$ref": "common-v1.json#/$defs/id" },
+          "text": { "type": "string", "minLength": 1 },
+          "next": { "$ref": "common-v1.json#/$defs/id" },
+          "choices": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["text", "next"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "next": { "$ref": "common-v1.json#/$defs/id" },
+                "if": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "end": { "type": "boolean" },
+          "set": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

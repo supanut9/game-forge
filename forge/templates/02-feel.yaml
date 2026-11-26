@@ -1,0 +1,17 @@
+format: feel/v1          # D3 · design/02-feel.yaml — adjectives turned into numbers
+status: draft            # draft | proposed | approved (approved = numbers locked, scenarios enforce them)
+reference: "TODO: the feel in words, e.g. tight like Celeste, a bit floatier at the top"
+variant: ""              # which dev-panel variant you picked (A, B, C ...)
+tile_px: 16              # one tile in pixels; distances below are in tiles
+fps: 60                  # fixed timestep the numbers assume
+# Every other top-level key is a section of named numbers (number | boolean | string).
+# Add, rename or remove sections to fit your game; tests read them by name.
+jump:
+  height_tiles: 3.5
+  time_to_apex_s: 0.34   # gravity = 2·h / t²
+  fall_gravity_mult: 1.6 # falls faster than it rises
+  coyote_ms: 90
+  input_buffer_ms: 120
+run:
+  top_speed_tiles_s: 9
+  accel_frames: 4

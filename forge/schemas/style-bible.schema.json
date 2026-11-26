@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/style-bible-v1.json",
+  "x-format": "style-bible/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Look in one line", "## Anchor images", "## Light recipe", "## Materials", "## Detail by size", "## Never"],
+  "title": "design/style/style-bible.md front matter (D4)",
+  "description": "Written so an image model can follow it. Every rule must be checkable.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": {
+    "format": { "const": "style-bible/v1" },
+    "anchors": { "$ref": "common-v1.json#/$defs/strings", "description": "Approved anchor images (6-12), relative to this file." },
+    "palette": { "$ref": "common-v1.json#/$defs/path" },
+    "target_shot": { "$ref": "common-v1.json#/$defs/path" },
+    "sprite_px": { "type": "integer", "minimum": 1 },
+    "outline": { "type": "string" },
+    "light_from": { "type": "string" },
+    "ui_font": { "type": "string" }
+  }
+}

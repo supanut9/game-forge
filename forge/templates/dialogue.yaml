@@ -1,0 +1,16 @@
+format: dialogue/v1      # design/story/dialogue/<id>.yaml — lines live in data, never in code
+status: draft            # draft | proposed | approved
+id: new_dialogue
+speakers: [narrator]     # ids from story-bible.md
+start: intro             # first node id
+max_chars: 80            # longest line that fits the dialogue box at real size
+nodes:                   # every node: id, speaker, text; then next, choices or end
+  - id: intro
+    speaker: narrator
+    text: "TODO"
+    choices:
+      - { text: "TODO: option A", next: done }
+  - id: done
+    speaker: narrator
+    text: "TODO"
+    end: true

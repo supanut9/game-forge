@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/decisions-v1.json",
+  "x-format": "decisions/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Log"],
+  "x-decisions-rule": false,
+  "title": "design/decisions.md front matter",
+  "description": "Append-only, dated reasons for every change to approved work. Each entry names the file path or spec id it changes; spec-check looks for that mention when an approved spec changes.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": { "format": { "const": "decisions/v1" } }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "palette/v1",
+  "$comment": [
+    "design/style/palette.json — named colour groups; cards point at one with palette.json#<group>.",
+    "groups: group name → list of #RRGGBB colours. outline/background: optional single colours.",
+    "max_colors_per_sprite: model-review fails sprites that use more."
+  ],
+  "status": "draft",
+  "name": "TODO",
+  "background": "#1a1c2c",
+  "outline": "#000000",
+  "max_colors_per_sprite": 8,
+  "groups": {
+    "hero": ["#29366f", "#3b5dc9", "#41a6f6", "#ef7d57"],
+    "world": ["#1a1c2c", "#333c57", "#566c86", "#94b0c2"]
+  }
+}

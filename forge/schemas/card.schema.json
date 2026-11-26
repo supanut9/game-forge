@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/card-v1.json",
+  "x-format": "card/v1",
+  "title": "Spec card: character, enemy or item (design/<kind>s/<id>/card.yaml)",
+  "description": "The agent builds from it, tests read numbers from it, and the human approves it. Only approved cards get built.",
+  "type": "object",
+  "required": ["format", "id", "kind", "status", "role", "fantasy", "pillars", "is_not"],
+  "properties": {
+    "format": { "const": "card/v1" },
+    "id": { "$ref": "common-v1.json#/$defs/id" },
+    "kind": { "enum": ["character", "enemy", "item"] },
+    "status": { "$ref": "common-v1.json#/$defs/status" },
+    "name": { "type": "string" },
+    "role": { "type": "string", "description": "What it is for: player, chaser, ranged, pickup ..." },
+    "fantasy": { "type": "string" },
+    "pillars": { "$ref": "common-v1.json#/$defs/ids", "minItems": 1, "description": "Pillar ids from 01-loop.md this thing serves." },
+    "verbs": { "$ref": "common-v1.json#/$defs/strings" },
+    "references": { "$ref": "common-v1.json#/$defs/strings" },
+    "silhouette": { "type": "string" },
+    "size_px": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+    "stats": { "type": "object" },
+    "animations": { "$ref": "common-v1.json#/$defs/strings" },
+    "counterplay": { "anyOf": [{ "type": "string" }, { "$ref": "common-v1.json#/$defs/strings" }] },
+    "behavior": { "anyOf": [{ "type": "string" }, { "$ref": "common-v1.json#/$defs/strings" }] },
+    "drops": { "$ref": "common-v1.json#/$defs/strings" },
+    "effect": { "type": "string" },
+    "is_not": { "$ref": "common-v1.json#/$defs/strings", "minItems": 1 },
+    "visible": { "type": "boolean", "default": true, "description": "false only for things the player never sees; then visual may be omitted." },
+    "readback": { "$ref": "common-v1.json#/$defs/path" },
+    "anim": { "$ref": "common-v1.json#/$defs/path" },
+    "notes": { "type": "string" },
+    "visual": {
+      "type": "object",
+      "required": ["height_px", "head_body_ratio", "scale_vs_player", "palette", "silhouette_min_match", "budget", "pivot", "facing", "views", "must_read_as"],
+      "properties": {
+        "ref": { "$ref": "common-v1.json#/$defs/path", "description": "Approved turnaround image, relative to the card. Locked once approved." },
+        "ref_sha256": { "$ref": "common-v1.json#/$defs/sha256", "description": "Lock: spec-check fails if the ref file no longer matches." },
+        "height_px": { "type": "integer", "minimum": 1 },
+        "head_body_ratio": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" },
+        "scale_vs_player": { "type": "number", "exclusiveMinimum": 0 },
+        "palette": { "$ref": "common-v1.json#/$defs/path" },
+        "silhouette_min_match": { "type": "number", "minimum": 0, "maximum": 1 },
+        "budget": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "tris": { "type": "integer", "minimum": 1 },
+            "texture": { "type": "integer", "minimum": 1 },
+            "frames": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "pivot": { "enum": ["feet_center", "center", "top_left", "bottom_left", "custom"] },
+        "facing": { "enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"] },
+        "views": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["front", "three_quarter", "side", "back", "top", "three_quarter_back"] }
+        },
+        "must_read_as": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "not": { "required": ["visible"], "properties": { "visible": { "const": false } } } },
+      "then": { "required": ["visual"] }
+    },
+    {
+      "if": { "required": ["status", "visual"], "properties": { "status": { "const": "approved" } } },
+      "then": { "properties": { "visual": { "required": ["ref"] } } }
+    }
+  ]
+}

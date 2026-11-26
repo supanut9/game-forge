@@ -1,0 +1,17 @@
+format: generation/v1    # design/style/generation.yaml — locked settings, so the 50th asset matches the first
+status: draft            # draft | proposed | approved
+tool: "TODO"             # image tool you chose at D4
+model: ""                # model + version
+plan: ""                 # paid plan name (licence check reads it)
+licence: ""              # commercial terms, with the date you checked them
+style_refs: []           # anchor images sent with every request
+style_model: null        # custom style model (LoRA etc.) once the style is settled
+palette: palette.json
+prompt_template: |       # must contain {subject}; {pose} and {view} are filled per request
+  {subject}, {pose}, TODO style words, {view} view, plain background
+negative: "photoreal, text"
+size: "1024x1024"
+seed_policy: random-recorded   # fixed | random-recorded (seed goes to assets/manifest.json)
+candidates_per_ask: 8    # the agent filters these
+show_human: 3            # only the top N reach you
+min_style_score: 4       # rubric score below this → regenerate before you see it

@@ -1,0 +1,15 @@
+format: anim/v1          # <asset>/anim.yaml — every animation of one asset
+status: draft            # draft | proposed | approved
+asset: new_thing         # card id
+source: ""               # Aseprite, PixelLab skeleton, Blender …
+animations:
+  - name: idle           # lowercase slug, matches the card's animations list
+    frames: 4            # frame count
+    fps: 8
+    loop: true           # loop (last frame flows into the first) or one-shot
+    key_poses:           # frame index (0-based) → pose
+      - { frame: 0, pose: "TODO: rest" }
+    hit_frame: null      # frame where the gameplay event happens (attacks, footsteps)
+    sound_cue: null      # sfx card id
+    event: null          # gameplay event the hit frame lines up with
+    is_not: "TODO: e.g. no floaty landing"

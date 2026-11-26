@@ -1,0 +1,25 @@
+format: ui-screen/v1     # design/ui/<screen>.yaml — one spec per screen
+status: draft            # draft | proposed | approved
+id: new_screen           # lowercase slug; links point at it
+purpose: "TODO"          # what the player does here
+resolutions: ["640x360", "1280x720", "1920x1080"]
+wireframe: |             # text sketch; element ids in [brackets]
+  +----------------------------+
+  |        [title]             |
+  |        [start]             |
+  +----------------------------+
+states:                  # what the screen shows in each state (normal is required)
+  normal: "TODO"
+  empty: ""
+  error: ""
+  loading: ""
+elements:
+  - id: title
+    kind: text           # text | button | image | icon | bar | list | panel | input | toggle | slider
+    text: "TODO"
+    min_font_px: 8
+  - id: start
+    kind: button
+    text: "Start"
+links:                   # from = element id on this screen, to = screen id | back | close | game
+  - { from: start, to: game, on: confirm }

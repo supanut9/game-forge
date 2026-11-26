@@ -1,0 +1,15 @@
+format: scenario/v1      # scenarios/<name>.yaml — a gameplay test through the game contract
+name: "TODO: what this proves"
+seed: 7                  # same seed + same inputs = same result
+level: test_flat         # optional level id
+needs: [step, query]     # adapter capabilities; skipped with a reason when missing
+design: []               # design files whose numbers this enforces, e.g. [design/02-feel.yaml]
+steps:                   # each step has exactly one key
+  - input: { right: true }               # held until changed
+  - step: 30                             # advance N frames
+  - assert: { "player.x": { gte: 1 } }   # ops: eq ne gt gte lt lte approx{value,tol} exists
+  # - expect_event: { type: dash, count: 1 }
+  # - call: { spawn: { type: goblin, x: 10, y: 0 } }
+  # - assert_query: { selector: { type: goblin }, count: { gte: 1 } }
+  # - snapshot: a
+  # - restore: a

@@ -1,0 +1,22 @@
+format: map/v1           # D6 · design/maps/<level>.yaml — the beat chart; tiles live in the .txt
+status: draft            # draft | proposed | approved (layout approved before any art)
+level: "1-1"             # level id (game.levels uses it)
+purpose: "TODO"          # what this level is for
+tiles: map.txt           # text tile map next to this file (rename with the level, e.g. 1-1.txt)
+tile_px: 16
+feel: ../02-feel.yaml    # jump/run numbers the reachability check uses
+legend:                  # one character → meaning (start, goal, solid, air, hazard, enemy, pickup, door)
+  "P": start
+  "G": goal
+  "#": solid
+  ".": air
+  "^": hazard
+  "E": enemy
+beats:                   # in order; kind: teach | test | twist | reward
+  - { kind: teach, what: "TODO", at: [0, 10] }
+  - { kind: test, what: "TODO", at: [10, 25] }
+  - { kind: twist, what: "TODO", at: [25, 35] }
+  - { kind: reward, what: "TODO", at: [35, 39] }
+checks:                  # expected results of the automatic map checks
+  reachable: true
+  max_softlocks: 0

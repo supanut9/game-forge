@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/game-v1.json",
+  "x-format": "game/v1",
+  "x-kind": "markdown",
+  "x-filenames": ["GAME.md"],
+  "x-required-headings": ["## Pitch", "## Pillars", "## Core loop", "## Invariants", "## Out of scope", "## Art direction"],
+  "title": "GAME.md front matter",
+  "description": "One-page summary of the game; links into design/. The human owns this file.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "properties": {
+    "format": { "const": "game/v1" },
+    "name": { "type": "string" },
+    "engine": { "enum": ["phaser", "godot"] },
+    "design": { "type": "string", "description": "Folder with the design files (default design/)." }
+  }
+}

@@ -1,0 +1,13 @@
+format: sfx/v1           # design/audio/sfx/<family>.yaml — one card per sound-effect family
+status: draft            # draft | proposed | approved
+id: new_sfx              # lowercase slug
+event: "TODO"            # gameplay event that plays it (GameEvent.type)
+description: "TODO"      # what it sounds like, in words
+length_ms: { min: 80, max: 300 }
+variations: 3            # 3+ for frequent sounds so repeats don't sound robotic
+priority: normal         # low | normal | high | critical
+max_instances: 4         # how many may overlap
+pitch_variance: 0.05     # 0..1 random pitch spread per play
+loop: false
+is_not: "TODO"
+files: []                # processed files once approved

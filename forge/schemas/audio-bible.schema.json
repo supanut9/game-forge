@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.dev/schemas/audio-bible-v1.json",
+  "x-format": "audio-bible/v1",
+  "x-kind": "markdown",
+  "x-required-headings": ["## Mood", "## Instrument palette", "## Loudness targets", "## What sound means", "## Never"],
+  "title": "design/audio/audio-bible.md front matter",
+  "description": "Mood words, instrument palette, loudness targets and the meaning of sound in this game. audio-check reads the loudness numbers.",
+  "allOf": [{ "$ref": "common-v1.json#/$defs/markdownFrontMatter" }],
+  "type": "object",
+  "required": ["loudness"],
+  "properties": {
+    "format": { "const": "audio-bible/v1" },
+    "tool": { "type": "string" },
+    "sample_rate": { "type": "integer", "enum": [22050, 44100, 48000] },
+    "file_format": { "enum": ["ogg", "wav", "mp3", "webm"] },
+    "loudness": {
+      "type": "object",
+      "required": ["sfx_lufs", "music_lufs", "true_peak_dbtp"],
+      "properties": {
+        "sfx_lufs": { "type": "number", "maximum": 0 },
+        "music_lufs": { "type": "number", "maximum": 0 },
+        "ui_lufs": { "type": "number", "maximum": 0 },
+        "true_peak_dbtp": { "type": "number", "maximum": 0 },
+        "tolerance_lu": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}
