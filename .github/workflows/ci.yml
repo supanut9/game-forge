@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bunx tsc --noEmit
+      - name: Unit tests
+        run: bun test
+      - name: Every template passes its schema
+        run: bun src/cli/forge.ts spec-check --all --root ../forge/templates
+
+  new-game:
+    runs-on: ubuntu-latest
+    needs: kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+        working-directory: kit
+      - name: Create a game from the Phaser skeleton
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          bun kit/src/cli/forge.ts new-game ci-demo --link-kit --no-connect
+      - name: Install and verify the new game
+        working-directory: games/ci-demo
+        run: |
+          bun install
+          bun x game verify --quick
+          bun run build
