@@ -28,11 +28,15 @@ of `new-game` first.
 2. Run `forge review prepare <asset>`. It validates the review and writes
    `<asset>/review/post.json`. Fix every error it reports.
 3. Upload the images with your **Artifact** tool: `action: publish`,
-   `url: <reviewDesk>`, `asset: true`, `file_paths: [every images[].file]`
-   (up to 25 per call). The result gives each file's asset `id`.
-4. Build the desk document from `post.json`: replace each `images[].file` with
-   `id: <asset id>`, and add `status: "waiting"`, `postedAt: <ISO time now>`,
-   `feedback: null`. Save it as `.forge-cache/review/<asset-name>-v<n>.json`.
+   `url: <reviewDesk>`, `asset: true`, `file_paths:` every local path in
+   `post.json` — each `images[].file`, and for audio entries each
+   `images[].options[].file` and `images[].options[].spectrogram` (up to 25 per
+   call). The result gives each file's asset `id`.
+4. Build the desk document from `post.json`: replace every local path with its
+   asset id (`images[].file` → `id`, `options[].file` → `id`,
+   `options[].spectrogram` → the spectrogram's id), keep `status: "waiting"`,
+   `postedAt` and `feedback: null` as prepare wrote them. Save it as
+   `.forge-cache/review/<asset-name>-v<n>.json`.
 5. Write it with your **ArtifactData** tool: `action: set`, `url: <reviewDesk>`,
    `collection: reviews`, `doc_id: <asset-name>-v<n>` (for example
    `ember-knight-v4`), `file_path:` the file from step 4.
