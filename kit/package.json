@@ -4,8 +4,14 @@
   "description": "Game Forge toolkit: deterministic game core, game control protocol, checks, review tools and CLIs for AI-agent game development.",
   "type": "module",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/supanut9/game-forge.git", "directory": "kit" },
-  "engines": { "bun": ">=1.2.0" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supanut9/game-forge.git",
+    "directory": "kit"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  },
   "bin": {
     "forge": "src/cli/forge.ts",
     "game": "src/cli/game.ts"
@@ -19,11 +25,17 @@
     "./devpanel/vite": "./src/devpanel/vite-plugin.ts",
     "./package.json": "./package.json"
   },
-  "files": ["src", "desk", "pack", "README.md"],
+  "files": [
+    "src",
+    "desk",
+    "pack",
+    "README.md"
+  ],
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "build-pack": "bun run src/pack/build-pack.ts"
+    "build-pack": "bun run src/pack/build-pack.ts",
+    "prepublishOnly": "bun run build-pack && bunx tsc --noEmit && bun test"
   },
   "dependencies": {
     "ajv": "8.20.0",
@@ -35,7 +47,9 @@
     "playwright": "1.65.1"
   },
   "peerDependenciesMeta": {
-    "playwright": { "optional": true }
+    "playwright": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
