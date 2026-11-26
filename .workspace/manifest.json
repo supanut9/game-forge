@@ -1,0 +1,11 @@
+{
+  "libraryVersion": "0.8.0",
+  "workspaceId": "01a216ec-0262-7002-97e2-fc8f1a4f5c88",
+  "projectKey": "GF",
+  "projectName": "Game Forge",
+  "createdAt": "2026-11-26T08:14:55.585Z",
+  "pullRequests": {
+    "mergePolicy": "human-only"
+  },
+  "repos": []
+}
