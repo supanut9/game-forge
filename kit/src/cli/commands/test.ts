@@ -38,7 +38,7 @@ export interface UnitResult {
 export function runUnit(root: string): UnitResult {
   const dir = ["test", "tests"].find((d) => existsSync(join(root, d)));
   if (!dir) return { status: "skipped", reason: "skipped: no test/ folder" };
-  const r = runShell(`bun test ./${dir}`, root);
+  const r = runShell(`bun test ${dir}`, root);
   const output = `${r.stdout}\n${r.stderr}`.trim();
   if (r.ok) return { status: "pass", output };
   return { status: "fail", reason: r.startError ? `bun test could not start: ${r.startError}` : `bun test exited ${r.status}`, output };
