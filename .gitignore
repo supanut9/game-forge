@@ -37,3 +37,9 @@ node_modules/
 
 # Upgrade backups — copies of scaffolding replaced by `awo upgrade` (§11.4)
 /.workspace/upgrade-backups/
+
+# Game repos — each game is its own git repo, linked into repos/ by `awo connect`
+/games/
+
+# Asset generation candidates (never committed)
+.forge-cache/

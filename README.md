@@ -1,71 +1,131 @@
-# GF workspace
+# Game Forge
 
-An **awo** orchestration workspace, created with `awo init --key GF`. It does
-**not** contain product code; it links to the repos that do, and holds how agents
-work on them.
+A GitHub template for making games with AI coding agents.
 
-Start a session with **`awo context`** — it prints where things stand and what to do
-next, so you don't spend tokens scanning the tree.
+The agent does not play your game by looking at it. It controls the game
+through one command contract, proves every change with fast headless tests,
+and only hands you what needs a human: feel, fun and taste.
 
-## Layout
-- `AGENTS.md` — canonical instructions. `CLAUDE.md` / `GEMINI.md` are thin pointers to it.
-- `agents/` — the roles. Each declares its skills, rules and model `tier`.
-- `rules/` — always-on policy. Not invoked; ambient.
-- `skills/` — invokable procedures ("how to …").
-- `instructions/` — workflow glue; `full-workflow.md` is the master sequence,
-  and `pm-to-pr.md` is the PM request to human-approved PR playbook.
-- `requirements/` — intake: `<KEY>-R#.md`, until a goal is planned from it.
-  `requirements/archive/` holds the ones nobody intends to build now — suspended,
-  cancelled or rejected. The status decides the directory, so intake stays a list
-  of what is actually wanted. Ids are never reused, wherever the file sits.
-- `goals/` — one directory per goal (`goals/<KEY>-G#/`), holding `goal.md`, the
-  `requirement.md` it came from, and `tasks/<KEY>-T#.md`.
-- `catalog/` — extra agents/skills shipped but **not installed**; add one with `awo agent add <name>`.
-- `repos/` — linked working repos (gitignored). Task worktrees live under `repos/.worktrees/<repo>/<taskId>/`.
-- `logs/` — the audit trail (gitignored): each day has `runs.jsonl` (events and
-  completed-run rows), `runs.md` (readable records), and optional `workers/` output.
-- `.workspace/manifest.json` — the single source of truth for repos, model policy and version.
+Game Forge is three things in one repo:
 
-## Common commands
+- an **[awo](https://www.npmjs.com/package/@supanut9/awo) workspace** — requirements,
+  goals, tasks, human gates and a run log, so "tests passed" is measured, not
+  claimed;
+- the **Game Forge pack** — rules, roles, skills, workflows, file formats and
+  hooks for game work;
+- the **kit** (`kit/`, published as `@supanut9/game-forge-kit`) — the `forge`
+  and `game` command-line tools, a deterministic game core, a test runner,
+  asset checks and a review desk.
 
-| Command | Does |
-|---|---|
-| `awo context` | Where things stand, and the next step. Run it first. |
-| `awo add <url>` / `awo connect <path>` | Link a working repo (git / local). |
-| `awo sync` | Reconcile `repos/` with the manifest. |
-| `awo list` / `awo doctor` | Repo status / diagnose drift and unfinished work. |
-| `awo req new --title "…"` → `req refine` → `req propose` → `req approve` | Intake: capture and human-approve `GF-R#`. |
-| `awo req suspend GF-R# --why "…"` / `req cancel … --why "…"` | Park it, or drop it. Both move the file to `requirements/archive/`. |
-| `awo req resume GF-R#` | Bring a shelved requirement back into intake, at the status it left from. |
-| `awo req list [--all\|--archived]` | Intake by default; the shelved ones on request. |
-| `awo goal new --from GF-R# [--policy light\|standard\|strict]` | Distil an approved requirement into a goal; the policy decides how it must prove itself. |
-| `awo goal plan GF-G#` | Brief the tech-lead to decompose it — in plan mode, so you approve the breakdown before any task exists. |
-| `awo task new --goal GF-G# --name "…" --targets <repo> --objective "…" --done-when "…"` | Add a typed task with its body written; allocates `GF-T#` and updates state. |
-| `awo task run GF-T#` | Open a run: creates the worktree, prints the brief and the model to use. |
-| `awo task event GF-T# test --repo <repo> --run "<testCommand>" --baseline` | Have awo run and measure the tests — the only test evidence the gate accepts. |
-| `awo task complete GF-T# --outcome success --summary "…"` | Close it; governed goals route success to review automatically. Commits are captured for you. |
-| `awo task evidence GF-T# --criterion 1 --kind test --ref <runId>` | Trace task evidence to an acceptance criterion. |
-| `awo goal trace GF-G#` | Show criterion coverage and any accepted exceptions. |
-| `awo goal readiness GF-G#` | Show all task, criterion, and QA blockers. |
-| `awo goal reconcile GF-G#` | Persist and log authored-task/state repair. |
-| `awo goal verify GF-G#` → `awo goal verdict … --pass\|--gap` | Attach the QA gate, then pass or create an in-goal repair task. Use `--new-scope` to file a requirement. |
-| `awo pr preflight [--repo <repo>]` | Confirm `gh` authentication and repository access before PR work. |
-| `awo pr link GF-T# --repo <repo> --number <n>` | Persist the task-to-PR link and live GitHub snapshot. |
-| `awo pr reconcile GF-T#` | Refresh checks/reviews and create repair tasks for new review threads. |
-| `awo pr finalize GF-T#` | Apply `pullRequests.mergePolicy`; never approves a PR. |
-| `awo log list [--tier low] [--status failed]` | Run history. |
-| `awo worktree list` / `awo worktree prune` | Task checkouts on disk / remove the finished ones. |
-| `awo ui` | Local dashboard on 127.0.0.1. |
+Each game you make is its own git repo, created inside your workspace.
 
-## Two rules worth knowing before you start
-- **A task cannot close as `success` without a `test` event** — or `--untested "<why>"`,
-  which goes in the log. Individually passing tasks are not evidence that a feature works.
-- **Work happens in the task's worktree**, never in `repos/<name>` directly. `awo task run`
-  creates it and tells you the path.
-- **AI stops at a review-ready PR.** It may open and fix a PR, but a human must
-  approve it. An authorised maintainer may merge only when
-  `pullRequests.mergePolicy` permits it and GitHub's requirements pass
-  (`rules/human-approval-required.md`).
+## Requirements
+- [Bun](https://bun.sh) 1.2 or newer
+- [awo](https://www.npmjs.com/package/@supanut9/awo) 0.8.0 or newer
+- git and [Git LFS](https://git-lfs.com)
+- An AI coding agent that reads `AGENTS.md` (Claude Code is wired up with hooks
+  in `.claude/settings.json`)
+- Optional: [Playwright](https://playwright.dev) for browser smoke tests and
+  screenshots; [Blender](https://www.blender.org) for 3D render-back checks
 
-Nothing here reads or writes outside this directory. Connector credentials are the one
-exception and live in `.workspace/credentials/` (gitignored, per-machine).
+## Quick start
+1. On GitHub, press **Use this template** and create your workspace repo.
+   Clone it.
+2. Install the kit and make its commands available:
+   ```sh
+   cd kit
+   bun install
+   bun link          # registers the local kit; or install it from npm instead
+   cd ..
+   ```
+   If `forge` and `game` are not on your PATH afterwards, run them as
+   `bun kit/src/cli/forge.ts …` from the workspace root, or install
+   `@supanut9/game-forge-kit` from npm.
+3. Check the workspace:
+   ```sh
+   awo context
+   ```
+4. Start your first game:
+   ```sh
+   forge new-game ember-run --engine phaser
+   ```
+   This creates `games/ember-run/` as its own git repo (with Git LFS), links it
+   into the workspace as `repos/ember-run`, and tells awo how to test it.
+5. Ask your agent to continue with the `new-game` skill. It sets up the game's
+   review desk and opens the first design step (D1) for you to answer.
+
+## How it works
+
+### Two stages
+**Stage 1 · Design.** Find out what the game is before building content. Six
+small steps, each ending at a gate you approve:
+
+| step | you decide | the agent makes |
+|---|---|---|
+| D1 Pitch | fantasy, 2–3 reference games, platform | `design/00-pitch.md`, open questions |
+| D2 Toy | pillars, verbs, 30-second loop | a grey, playable toy |
+| D3 Feel | which variant feels right | `design/02-feel.yaml`, three live variants |
+| D4 Look | palette, mood, target screenshot | three mockups, the style bible |
+| D5 Cast | who is in the game, and why | one spec card per character, enemy, item |
+| D6 Greybox | what each level is for | text tile maps checked for reachability |
+
+Then a **vertical slice**: one level at final quality. You decide go, change
+or stop.
+
+**Stage 2 · Build.** One ticket at a time, eight steps: ticket → teach-back →
+failing test → build → fast check → `game verify` → your playtest → ship.
+
+### What the agent will always do
+- Keep game rules deterministic (seeded random, fixed timestep), so tests can
+  be trusted.
+- Put tunable numbers in `data/`, not in code.
+- Restate a ticket ("teach-back") and wait for your OK before changing code.
+- Write a failing test before a feature, and a failing replay before a bug fix.
+- Post art, animation, audio and UI to the review desk and wait for your
+  decision.
+- Record where every asset came from and under what licence.
+
+### What it will always ask you
+Is it fun, does it feel right, does it look right, what is in scope, and
+whether a new screenshot baseline is correct.
+
+## Folder overview
+```
+AGENTS.md            rules every agent reads first (CLAUDE.md, GEMINI.md point here)
+rules/               always-on policies, each saying how it is checked
+agents/              roles: game-designer, gameplay-engineer, test-engineer, …
+skills/              step-by-step playbooks: design-interview, model-sheet, add-feature, …
+instructions/        long-form workflows: design-stage, build-loop, release, …
+forge/schemas/       exact fields for every file format
+forge/templates/     a blank copy of every file format
+forge/hooks/         after-edit, check-formats, before-done
+forge/game-skeletons/ starter games (phaser-ts)
+kit/                 the forge and game tools, and the review desk page
+requirements/ goals/ awo: design gates, tickets and tasks
+games/               your game repos (ignored by this repo)
+repos/               links to your game repos, managed by awo (ignored)
+```
+
+## Commands
+```
+forge new-game <slug> --engine phaser   create a game
+forge spec-check --changed              check design files against their formats
+forge review prepare | apply <asset>    send work to the review desk, read your decision
+forge asset import | check              asset provenance
+game test --fast                        scenarios, in seconds
+game verify                             the full check ladder
+game replay <trace>                     replay a recorded bug
+```
+Run `forge help` and `game help` for the full list.
+
+## Engines
+Phaser 4 with a TypeScript core is the supported engine. Godot is planned but
+not built yet.
+
+## Upgrading
+`awo upgrade` updates the awo parts; `forge pack sync` updates the Game Forge
+pack. Both merge around your own edits. Game repos update the kit through npm
+versions.
+
+## Licence
+MIT — see [LICENSE](LICENSE). Each game repo chooses its own licence.
